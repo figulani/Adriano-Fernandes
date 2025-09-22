@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adriano Fernandes | Construção e Reformas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Roboto', sans-serif; line-height:1.6; color:#333; background-color:#f9f9f9; }
+
+    header { background:#1f1f1f; color:#fff; padding:30px 20px; text-align:center; }
+    header h1 { font-size:2.2rem; font-weight:700; margin-bottom:10px; }
+    header p { font-size:1rem; font-weight:400; }
+
+    nav { background:#2c2c2c; display:flex; justify-content:space-between; align-items:center; padding:15px 20px; position:relative; z-index:100; }
+    nav .logo { color:#fff; font-weight:700; font-size:18px; }
+    nav ul { list-style:none; display:flex; gap:20px; }
+    nav ul li a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
+    nav ul li a:hover { color:#25D366; }
+    .hamburger { display:none; flex-direction:column; cursor:pointer; gap:5px; }
+    .hamburger div { width:28px; height:3px; background-color:#fff; transition:0.3s; }
+
+    section { padding:60px 20px; max-width:1200px; margin:auto; }
+    section h2 { text-align:center; font-size:2rem; color:#1f1f1f; margin-bottom:40px; }
+    section p { text-align:center; font-size:1rem; color:#555; max-width:800px; margin:auto 0 auto 0; line-height:1.7; }
+
+    /* Slider */
+    .slider-container { position:relative; max-width:1000px; margin:auto; overflow:hidden; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+    .slider { display:flex; transition:transform 0.5s ease-in-out; }
+    .slide { min-width:100%; box-sizing:border-box; background:#fff; padding:20px; text-align:center; }
+    .slide img { width:100%; border-radius:12px; height:250px; object-fit:cover; margin-bottom:15px; }
+    .slide h3 { font-size:1.4rem; margin-bottom:10px; color:#1f1f1f; }
+    .slide p { font-size:1rem; color:#555; }
+
+    .prev, .next { position:absolute; top:50%; transform:translateY(-50%); background-color:rgba(31,31,31,0.6); color:#fff; border:none; padding:12px; border-radius:50%; cursor:pointer; font-size:1.5rem; transition:0.3s; z-index:10; }
+    .prev:hover, .next:hover { background-color:rgba(31,31,31,0.9); }
+    .prev { left:15px; } .next { right:15px; }
+
+    .contact form { display:flex; flex-direction:column; gap:15px; max-width:550px; margin:auto; }
+    .contact input, .contact textarea { padding:12px; border:1px solid #ccc; border-radius:8px; font-size:1rem; transition:0.3s; }
+    .contact input:focus, .contact textarea:focus { border-color:#25D366; outline:none; }
+    .contact button { background:#25D366; color:#fff; border:none; padding:15px; border-radius:8px; cursor:pointer; font-size:1rem; font-weight:500; transition:0.3s; }
+    .contact button:hover { background:#1ebe5b; }
+
+    .whatsapp-btn { display:inline-block; margin-top:20px; background:#25D366; color:#fff; padding:12px 20px; border-radius:8px; font-size:16px; text-decoration:none; font-weight:500; transition:0.3s; }
+    .whatsapp-btn:hover { background:#1ebe5b; }
+
+    footer { background:#1f1f1f; color:#fff; text-align:center; padding:25px 20px; margin-top:40px; font-size:0.9rem; }
+
+    .whatsapp-float { position:fixed; width:60px; height:60px; bottom:25px; right:25px; background-color:#25D366; border-radius:50%; text-align:center; box-shadow:2px 2px 12px rgba(0,0,0,0.25); z-index:1000; display:flex; align-items:center; justify-content:center; transition:0.3s; }
+    .whatsapp-float:hover { background-color:#1ebe5b; transform:scale(1.1); }
+    .whatsapp-float img { width:35px; height:35px; }
+
+    @media(max-width:768px){
+      nav ul { flex-direction:column; position:absolute; top:60px; right:0; background:#2c2c2c; width:220px; border-radius:8px; display:none; padding:10px 0; }
+      nav ul.active { display:flex; }
+      .hamburger { display:flex; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Adriano Fernandes</h1>
+    <p>Construção Civil • Reformas • Acabamentos • Pinturas • Reparos</p>
+  </header>
+
+  <!-- Menu -->
+  <nav>
+    <div class="logo">Adriano Fernandes</div>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <h2>Sobre Mim</h2>
+    <p>Sou Adriano Fernandes, profissional especializado em construção civil, reformas, pinturas e reparos. 
+       Trabalho com dedicação para entregar sempre qualidade, segurança e acabamento impecável em cada projeto.</p>
+  </section>
+
+  <!-- Serviços com Slider -->
+  <section id="servicos">
+    <h2>Serviços</h2>
+    <div class="slider-container">
+      <div class="slider">
+        <div class="slide active">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" alt="Construção Civil">
+          <h3>Construção Civil</h3>
+          <p>Execução de obras completas, do alicerce ao acabamento.</p>
+        </div>
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/6474474/pexels-photo-6474474.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Reformas">
+          <h3>Reformas</h3>
+          <p>Reformas residenciais e comerciais, modernizando e valorizando seu espaço.</p>
+        </div>
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/5691629/pexels-photo-5691629.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Acabamentos">
+          <h3>Acabamentos</h3>
+          <p>Detalhes de alto padrão para deixar sua obra com um toque especial.</p>
+        </div>
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/6474470/pexels-photo-6474470.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Pinturas">
+          <h3>Pinturas</h3>
+          <p>Trabalhos de pintura interna e externa com acabamento perfeito.</p>
+        </div>
+        <div class="slide">
+          <img src="https://images.pexels.com/photos/209235/pexels-photo-209235.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Reparos">
+          <h3>Reparos</h3>
+          <p>Pequenos e grandes reparos para manter seu imóvel sempre em ordem.</p>
+        </div>
+      </div>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="contact">
+    <h2>Contato</h2>
+    <p>Entre em contato para solicitar um orçamento ou tirar dúvidas.</p>
+    <form>
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu e-mail" required>
+      <textarea rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <p>Ou fale diretamente pelo WhatsApp:</p>
+    <a href="https://wa.me/11971347771?text=Olá%20Adriano,%20gostaria%20de%20um%20orçamento!" 
+       target="_blank" 
+       class="whatsapp-btn">
+       💬 Falar no WhatsApp
+    </a>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 - Adriano Fernandes | Todos os direitos reservados</p>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="https://wa.me/5511999999999?text=Olá%20Adriano,%20gostaria%20de%20um%20orçamento!" 
+     class="whatsapp-float" 
+     target="_blank" 
+     title="Falar no WhatsApp">
+     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <!-- Scripts -->
+  <script>
+    // Menu hamburguer
+    const hamburger = document.querySelector('.hamburger');
+    const navUL = document.querySelector('nav ul');
+    hamburger.addEventListener('click', () => { navUL.classList.toggle('active'); });
+
+    // Slider
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    let currentIndex = 0;
+
+    function showSlide(index){
+      const slider = document.querySelector('.slider');
+      if(index >= slides.length) currentIndex=0;
+      else if(index<0) currentIndex=slides.length-1;
+      else currentIndex=index;
+      slider.style.transform = `translateX(-${currentIndex*100}%)`;
+    }
+
+    nextBtn.addEventListener('click', ()=>showSlide(currentIndex+1));
+    prevBtn.addEventListener('click', ()=>showSlide(currentIndex-1));
+
+    setInterval(()=>showSlide(currentIndex+1),5000);
+  </script>
+
+</body>
+</html>
